@@ -3,7 +3,7 @@ import os
 import bibtexparser
 
 # Directorios con archivos .bib
-folder_paths = ["downloads/science", "downloads/sage"]
+folder_paths = ["downloads/science_direct", "downloads/sage"]
 
 # Carpeta de salida
 output_folder = r"output"

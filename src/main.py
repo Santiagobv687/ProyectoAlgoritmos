@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from download_science import science_test_debug
 from download_sage import scrape_sage
 from unifier import unificar 
+from similarity_ui import SimilarityUI
 
 # Cargar variables de entorno
 load_dotenv()
@@ -28,7 +29,7 @@ def descarga_automatica():
     
     # Ejecutar ScienceDirect
     print("\n🔬 EJECUTANDO SCIENCE DIRECT...")
-    science_test_debug()
+    #science_test_debug()
     
     # Pequeña pausa entre descargas
     time.sleep(5)
@@ -39,6 +40,12 @@ def descarga_automatica():
     
     print("\n🎉 DESCARGA AUTOMÁTICA COMPLETADA!")
 
+def run_similarity_analysis():
+    ui = SimilarityUI()
+    ui.load_articles_from_bib("output/unified_articles.bib")
+    ui.run_analysis()
+
 if __name__ == "__main__":
-    descarga_automatica()
-    unificar()
+    #descarga_automatica()
+    #unificar()
+    run_similarity_analysis()

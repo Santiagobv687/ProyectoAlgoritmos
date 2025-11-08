@@ -132,11 +132,11 @@ def process_current_page(driver, page_number, total_articles_processed):
                 os.remove(latest_file)
                 
                 # Estimar artículos procesados (normalmente ~100 por página)
-                articles_this_page = min(100, 200 - total_articles_processed)
+                articles_this_page = min(100, 500 - total_articles_processed)
                 total_articles_processed += articles_this_page
                 
                 print(f"✅ Contenido de página {page_number} acumulado")
-                print(f"📊 Progreso: {total_articles_processed}/200 artículos")
+                print(f"📊 Progreso: {total_articles_processed}/500 artículos")
                 
             else:
                 print("⚠️ No se encontró archivo BibTeX descargado")
@@ -228,7 +228,7 @@ def scrape_sage():
         except:
             print("⚠️ Botón de cookies no encontrado o ya aceptado.")
 
-        # ------------------ ITERAR PÁGINAS CON LÍMITE DE 200 ARTÍCULOS ------------------
+        # ------------------ ITERAR PÁGINAS CON LÍMITE DE 500 ARTÍCULOS ------------------
         total_articles_processed = 0
         max_pages = 33  # Máximo de páginas a procesar
         
@@ -236,9 +236,9 @@ def scrape_sage():
             # Procesar la página actual
             total_articles_processed = process_current_page(driver, page, total_articles_processed)
             
-            # Verificar si hemos alcanzado el límite de 200 artículos
-            if total_articles_processed >= 200:
-                print(f"🏁 Límite de 200 artículos alcanzado en página {page}")
+            # Verificar si hemos alcanzado el límite de 500 artículos
+            if total_articles_processed >= 500:
+                print(f"🏁 Límite de 500 artículos alcanzado en página {page}")
                 break
             
             # Intentar navegar a la siguiente página

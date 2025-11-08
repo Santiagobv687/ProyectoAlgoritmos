@@ -529,7 +529,7 @@ def science_test_debug():
     PASSWORD = os.getenv("PASSWORD")
     LOGIN_URL = "https://www-sciencedirect-com.crai.referencistas.com/search?qs=generative%20artificial%20intelligence"
     
-    MAX_ARTICLES = 200  # Límite máximo de artículos
+    MAX_ARTICLES = 500  # Límite máximo de artículos
 
     driver = webdriver.Chrome(options=chrome_options)
     driver.get(LOGIN_URL)
@@ -569,7 +569,7 @@ def science_test_debug():
         # --- CAMBIAR A 100 RESULTADOS POR PÁGINA ---
         change_results_per_page(driver, 100)
 
-        # Descargar páginas hasta alcanzar el máximo de 200 artículos
+        # Descargar páginas hasta alcanzar el máximo de 500 artículos
         downloaded_pages = 0
         manual_page_counter = 1
         total_articles_downloaded = 0
