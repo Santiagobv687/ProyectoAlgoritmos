@@ -1,7 +1,6 @@
 # .gitignore
 
 # Variables de entorno
-.env
 .env.local
 .env.production
 
@@ -14,7 +13,6 @@ __pycache__/
 build/
 develop-eggs/
 dist/
-downloads/
 eggs/
 .eggs/
 lib/
