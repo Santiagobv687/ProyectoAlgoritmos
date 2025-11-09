@@ -1,0 +1,77 @@
+# === DEPENDENCIAS PRINCIPALES DEL PROYECTO ALGORITMOS ===
+# Sistema Académico de Análisis Bibliográfico
+# Proyecto Universidad - Curso de Algoritmos 2024
+
+# === ANÁLISIS Y MACHINE LEARNING ===
+scikit-learn>=1.3.0          # Algoritmos TF-IDF, clustering, métricas de similitud
+nltk>=3.8                    # Procesamiento de lenguaje natural (tokenización, stopwords)
+sentence-transformers>=2.2.0  # Embeddings semánticos avanzados para análisis IA
+transformers>=4.21.0         # Modelos de transformers y IA generativa
+torch>=2.0.0                 # Backend de PyTorch para modelos de IA
+
+# === MANIPULACIÓN Y PROCESAMIENTO DE DATOS ===
+pandas>=2.0.0                # Análisis y manipulación de datasets bibliográficos  
+numpy>=1.24.0                # Operaciones numéricas y arrays eficientes
+bibtexparser>=1.4.0          # Parseo especializado de archivos BibTeX académicos
+
+# === INTERFAZ GRÁFICA Y VISUALIZACIÓN ===
+matplotlib>=3.7.0            # Gráficos principales y visualizaciones integradas
+seaborn>=0.12.0              # Visualizaciones estadísticas y heatmaps
+# tkinter (incluido en instalación estándar de Python)
+
+# === WEB SCRAPING Y AUTOMATIZACIÓN ===
+selenium>=4.10.0             # Automatización de navegadores (Sage, ScienceDirect)  
+beautifulsoup4>=4.12.0       # Parseo y extracción de contenido HTML
+requests>=2.31.0             # Peticiones HTTP robustas para APIs
+webdriver-manager>=4.0.0     # Gestión automática de ChromeDriver/GeckoDriver
+
+# === EXPORTACIÓN Y REPORTES ===
+reportlab>=4.0.0             # Generación profesional de PDFs académicos
+fpdf2>=2.7.0                 # Alternativa ligera para exportación PDF
+
+# === UTILIDADES Y CONFIGURACIÓN ===
+python-dotenv>=1.0.0         # Gestión de variables de entorno y configuración
+tqdm>=4.65.0                 # Barras de progreso para operaciones largas
+colorama>=0.4.6              # Soporte de colores en terminal (Windows)
+
+# === DEPENDENCIAS DE ANÁLISIS DE TEXTO ===
+Levenshtein>=0.20.0          # Distancia de cadenas para similitud textual
+RapidFuzz>=3.0.0             # Fuzzy string matching optimizado
+
+# === DEPENDENCIAS ADICIONALES (AUTO-INSTALADAS) ===
+# Las siguientes se instalan automáticamente como dependencias:
+# - joblib (scikit-learn)
+# - certifi, charset-normalizer, idna, urllib3 (requests)
+# - click, MarkupSafe, Jinja2 (dependencias internas)
+# - tokenizers, safetensors, PyYAML (transformers)
+# - pillow, cycler, fonttools, kiwisolver (matplotlib)
+
+# === INSTRUCCIONES DE INSTALACIÓN ===
+# 1. Crear entorno virtual:
+#    python -m venv venv
+#    venv\Scripts\activate  (Windows)
+#    source venv/bin/activate  (Linux/Mac)
+#
+# 2. Instalar dependencias:
+#    pip install -r requirements.txt
+#
+# 3. Descargar datos NLTK (requerido):
+#    python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('averaged_perceptron_tagger')"
+#
+# 4. Ejecutar proyecto:
+#    python src/main.py
+
+# === NOTAS DE COMPATIBILIDAD ===
+# - Python 3.8+ requerido
+# - Probado en Windows 10/11, Ubuntu 20.04+, macOS 12+
+# - Requiere ~2GB de espacio para modelos de IA
+# - Chrome o Firefox necesario para web scraping
+
+# === DEPENDENCIAS OPCIONALES PARA DESARROLLO ===
+# Descomenta las siguientes líneas si vas a desarrollar/modificar el código:
+# pytest>=7.4.0              # Framework de testing
+# black>=23.0.0               # Formateador de código Python  
+# flake8>=6.0.0               # Linter para calidad de código
+# jupyter>=1.0.0              # Notebooks para prototipado
+# networkx>=3.1               # Para análisis de redes de citas (futuro)
+# plotly>=5.15.0              # Visualizaciones web interactivas (futuro)

@@ -45,7 +45,45 @@ def run_similarity_analysis():
     ui.load_articles_from_bib("output/unified_articles.bib")
     ui.run_analysis()
 
+def main_gui():
+    """Ejecuta la interfaz gráfica principal"""
+    try:
+        from main_gui import ProyectoAlgoritmosGUI
+        app = ProyectoAlgoritmosGUI()
+        app.run()
+    except ImportError as e:
+        print(f"❌ Error importando interfaz gráfica: {e}")
+        print("🔄 Ejecutando en modo texto...")
+        run_similarity_analysis()
+    except Exception as e:
+        print(f"❌ Error en interfaz gráfica: {e}")
+        print("🔄 Ejecutando en modo texto...")
+        run_similarity_analysis()
+
 if __name__ == "__main__":
-    #descarga_automatica()
-    #unificar()
-    run_similarity_analysis()
+    import sys
+    
+    # Verificar argumentos de línea de comandos
+    if len(sys.argv) > 1:
+        if sys.argv[1] == "--gui":
+            main_gui()
+        elif sys.argv[1] == "--text":
+            #descarga_automatica()
+            #unificar()
+            run_similarity_analysis()
+        elif sys.argv[1] == "--download":
+            descarga_automatica()
+        elif sys.argv[1] == "--unify":
+            unificar()
+        elif sys.argv[1] == "--analysis":
+            run_similarity_analysis()
+        else:
+            print("Opciones disponibles:")
+            print("  --gui      : Interfaz gráfica completa")
+            print("  --text     : Modo texto original")
+            print("  --download : Solo descarga automática")
+            print("  --unify    : Solo unificación")
+            print("  --analysis : Solo análisis de similitud")
+    else:
+        # Por defecto, usar interfaz gráfica
+        main_gui()

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4c477cb4e03725605c9e2b2c3e4a2dad {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+        <div style="position: fixed; 
+                    top: 10px; right: 10px; width: 200px; height: auto; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:12px; padding: 10px">
+        <h4>Distribución Geográfica</h4>
+        <p><strong>Total artículos:</strong> 784</p>
+        <p><strong>Países identificados:</strong> 50</p>
+        <p><strong>Sin identificar:</strong> 734</p>
+        <p><i>Tamaño del círculo = número de artículos</i></p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_4c477cb4e03725605c9e2b2c3e4a2dad" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4c477cb4e03725605c9e2b2c3e4a2dad = L.map(
+                "map_4c477cb4e03725605c9e2b2c3e4a2dad",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4b18a63061f86be5b2194851e9f59d9d = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4b18a63061f86be5b2194851e9f59d9d.addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+        
+    
+            var heat_map_2819350364a3e54479c0fafe745fba34 = L.heatLayer(
+                [[39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [1.3521, 103.8198]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 10,
+  "radius": 15,
+  "blur": 10,
+}
+            );
+        
+    
+            heat_map_2819350364a3e54479c0fafe745fba34.addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+        
+    
+            var circle_marker_b37e98d9b74a0027ed1855e9b8fb5189 = L.circleMarker(
+                [39.8283, -98.5795],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+        
+    
+        var popup_13e92b85d6430916b9f79ba7eb01435d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_79b06e5a044601109f91711291de77ed = $(`<div id="html_79b06e5a044601109f91711291de77ed" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>United States</h4>                 <p><strong>Artículos:</strong> 35</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>Humane Artificial Intelligence: Psychological, Soc...</li><li>Integrating structured questioning and AI-mediated...</li><li>Ethics in the Era of ChatGPT: A Bibliometric Analy...</li><li>... y 32 más</li></ul></div></div>`)[0];
+                popup_13e92b85d6430916b9f79ba7eb01435d.setContent(html_79b06e5a044601109f91711291de77ed);
+            
+        
+
+        circle_marker_b37e98d9b74a0027ed1855e9b8fb5189.bindPopup(popup_13e92b85d6430916b9f79ba7eb01435d)
+        ;
+
+        
+    
+    
+            var circle_marker_41f839fae8ef14a1426655d6ca4e5871 = L.circleMarker(
+                [55.3781, -3.436],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
+            ).addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+        
+    
+        var popup_06adf3e2f20a517ad746996437373613 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a6c6775f0e92a6a7278ba0b16de249b8 = $(`<div id="html_a6c6775f0e92a6a7278ba0b16de249b8" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>United Kingdom</h4>                 <p><strong>Artículos:</strong> 14</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>Role Play: Conversational Roles as a Framework for...</li><li>Black-box creativity and generative artifical inte...</li><li>The Future of Research in an Artificial Intelligen...</li><li>... y 11 más</li></ul></div></div>`)[0];
+                popup_06adf3e2f20a517ad746996437373613.setContent(html_a6c6775f0e92a6a7278ba0b16de249b8);
+            
+        
+
+        circle_marker_41f839fae8ef14a1426655d6ca4e5871.bindPopup(popup_06adf3e2f20a517ad746996437373613)
+        ;
+
+        
+    
+    
+            var circle_marker_e1567bb5b875e5cd50f799f8c74ef44a = L.circleMarker(
+                [1.3521, 103.8198],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
+            ).addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+        
+    
+        var popup_de16a33ef94238d7e177f1b5fdf473ee = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_17cf4cba843b86d4889b9cb781aceceb = $(`<div id="html_17cf4cba843b86d4889b9cb781aceceb" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>Singapore</h4>                 <p><strong>Artículos:</strong> 1</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>Cutting through the noise: Assessing tools that em...</li></ul></div></div>`)[0];
+                popup_de16a33ef94238d7e177f1b5fdf473ee.setContent(html_17cf4cba843b86d4889b9cb781aceceb);
+            
+        
+
+        circle_marker_e1567bb5b875e5cd50f799f8c74ef44a.bindPopup(popup_de16a33ef94238d7e177f1b5fdf473ee)
+        ;
+
+        
+    
+</script>
+</html>

@@ -1,5 +1,6 @@
 # src/similarity_ui.py
 import json
+from datetime import datetime
 from similarity.similarity_analyzer import SimilarityAnalyzer
 from utils.bibtex_parser import BibtexParser
 
@@ -98,12 +99,60 @@ class SimilarityUI:
         
         return indices
     
-    def run_analysis(self):
+    def run_analysis(self, use_gui=True):
         """Ejecuta el análisis de similitud completo"""
         print("\n" + "="*60)
         print("🔍 ANÁLISIS DE SIMILITUD TEXTUAL - REQUERIMIENTO 2")
         print("="*60)
         
+        if use_gui:
+            # Usar interfaz gráfica moderna
+            try:
+                from similarity_gui import SimilarityGUI
+                gui_app = SimilarityGUI()
+                
+                # Si tenemos artículos cargados, pasarlos a la GUI
+                if self.articles:
+                    gui_app.articles = self.articles
+                    # Cargar artículos en la interfaz
+                    for item in gui_app.articles_tree.get_children():
+                        gui_app.articles_tree.delete(item)
+                    
+                    for i, article in enumerate(self.articles):
+                        source_icon = "🔬" if "Science" in article.source else "📚"
+                        title_short = article.title[:40] + "..." if len(article.title) > 40 else article.title
+                        authors_short = ", ".join(article.authors[:2]) + ("..." if len(article.authors) > 2 else "")
+                        
+                        gui_app.articles_tree.insert(
+                            '',
+                            'end',
+                            text=str(i),
+                            values=(
+                                title_short,
+                                authors_short,
+                                article.year or "N/A",
+                                f"{source_icon} {article.source}"
+                            )
+                        )
+                    
+                    # Actualizar información
+                    sources = {}
+                    for article in self.articles:
+                        sources[article.source] = sources.get(article.source, 0) + 1
+                    
+                    info_text = f"📖 Cargados {len(self.articles)} artículos. "
+                    info_text += " | ".join([f"{src}: {count}" for src, count in sources.items()])
+                    gui_app.info_label.config(text=info_text, fg='#27ae60')
+                
+                gui_app.run()
+                return
+                
+            except ImportError:
+                print("⚠️ Interfaz gráfica no disponible, usando modo texto...")
+            except Exception as e:
+                print(f"⚠️ Error en interfaz gráfica: {e}, usando modo texto...")
+        
+        # Modo texto (original)
         # Cargar artículos automáticamente desde el archivo unificado
         bib_path = "output/unified_cleaned.bib"
         if not self.load_articles_from_bib(bib_path):
@@ -123,6 +172,10 @@ class SimilarityUI:
         
         # Opción de guardar resultados
         self._save_results_option(results)
+    
+    def run_analysis_text(self):
+        """Ejecuta el análisis en modo texto (método original)"""
+        self.run_analysis(use_gui=False)
     
     def display_results(self, results):
         """Muestra resultados del análisis de forma organizada"""
@@ -173,13 +226,82 @@ class SimilarityUI:
         print(algo_result['explanation'])
     
     def _save_results_option(self, results):
-        """Ofrece opción de guardar resultados"""
+        """Ofrece opción de guardar resultados con mejoras de robustez"""
         try:
             save = input("\n💾 ¿Guardar resultados en archivo? (s/n): ").strip().lower()
             if save == 's':
-                filename = f"similarity_analysis_{len(self.articles)}_articles.json"
-                with open(filename, 'w', encoding='utf-8') as f:
-                    json.dump(results, f, indent=2, ensure_ascii=False)
-                print(f"✅ Resultados guardados en: {filename}")
-        except:
-            print("⚠️ No se pudieron guardar los resultados")
+                timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                filename = f"similarity_analysis_{len(self.articles)}_articles_{timestamp}.json"
+                
+                # Preparar resultados para JSON limpio
+                clean_results = self._prepare_results_for_json(results)
+                
+                # Guardar con configuraciones robustas
+                with open(filename, 'w', encoding='utf-8', buffering=1) as f:
+                    json.dump(
+                        clean_results, 
+                        f, 
+                        indent=2, 
+                        ensure_ascii=False,
+                        separators=(',', ': '),
+                        sort_keys=True
+                    )
+                    f.flush()  # Forzar escritura al disco
+                
+                # Verificar integridad del archivo
+                with open(filename, 'r', encoding='utf-8') as f:
+                    verification = json.load(f)
+                
+                if len(verification) == len(clean_results):
+                    print(f"✅ Resultados guardados correctamente en: {filename}")
+                    print(f"📊 Comparaciones guardadas: {len(clean_results)}")
+                else:
+                    raise ValueError("El archivo JSON se guardó incompleto")
+                
+        except json.JSONEncodeError as e:
+            print(f"❌ Error en serialización JSON: {e}")
+            print("Los resultados contienen datos no serializables.")
+        except Exception as e:
+            print(f"⚠️ Error guardando resultados: {e}")
+    
+    def _prepare_results_for_json(self, results):
+        """Prepara los resultados para serialización JSON limpia"""
+        from datetime import datetime
+        
+        clean_results = {}
+        
+        for pair_key, comparison in results.items():
+            if pair_key == "error":
+                clean_results[pair_key] = str(comparison)
+                continue
+            
+            clean_comparison = {
+                'articles': comparison.get('articles', {}),
+                'algorithms': {},
+                'metadata': {
+                    'timestamp': datetime.now().isoformat(),
+                    'pair_key': pair_key,
+                    'total_articles': len(self.articles)
+                }
+            }
+            
+            # Limpiar algoritmos
+            for algo_name, algo_result in comparison.get('algorithms', {}).items():
+                clean_algorithm = {
+                    'similarity': float(algo_result.get('similarity', 0.0)),
+                    'type': str(algo_result.get('type', 'unknown')),
+                    'explanation': str(algo_result.get('explanation', 'No explanation available'))[:1000]  # Truncar explicaciones muy largas
+                }
+                
+                # Agregar métricas adicionales si existen
+                if 'metrics' in algo_result:
+                    clean_algorithm['metrics'] = {
+                        k: float(v) if isinstance(v, (int, float)) else str(v)
+                        for k, v in algo_result['metrics'].items()
+                    }
+                
+                clean_comparison['algorithms'][algo_name] = clean_algorithm
+            
+            clean_results[pair_key] = clean_comparison
+        
+        return clean_results
