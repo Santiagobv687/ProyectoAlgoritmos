@@ -13,7 +13,8 @@ class BibtexParser:
             'year': r'year\s*=\s*\{([^}]*)\}',
             'abstract': r'abstract\s*=\s*\{([^}]*)\}',
             'doi': r'doi\s*=\s*\{([^}]*)\}',
-            'keywords': r'keywords\s*=\s*\{([^}]*)\}'
+            'keywords': r'keywords\s*=\s*\{([^}]*)\}',
+            'source_database': r'source_database\s*=\s*\{([^}]*)\}'
         }
     
     def parse_bibtex_file(self, file_path):
@@ -64,8 +65,12 @@ class BibtexParser:
             authors_clean = self._clean_authors(authors)
             keywords_clean = self._clean_keywords(keywords)
             
-            # Determinar fuente basado en patrones
-            source = self._determine_source(doi, journal)
+            # Determinar fuente: usar source_database si existe, sino usar patrones
+            source_database = self._extract_field(entry, 'source_database')
+            if source_database and source_database != "":
+                source = source_database
+            else:
+                source = self._determine_source(doi, journal)
             
             # Crear objeto Article
             article = Article(
@@ -132,22 +137,60 @@ class BibtexParser:
         return cleaned_keywords
     
     def _determine_source(self, doi, journal):
-        """Determina la fuente basado en patrones"""
+        """Determina la fuente basado en patrones mejorados"""
+        # Patrones de DOI más específicos
         if doi:
-            if 'sciencedirect' in doi.lower() or 'elsevier' in doi.lower():
+            doi_lower = doi.lower()
+            
+            # ScienceDirect - patrones más amplios
+            if any(pattern in doi_lower for pattern in [
+                'sciencedirect.com',
+                'elsevier',
+                '10.1016',  # Prefijo DOI de Elsevier
+                'doi.org/10.1016'
+            ]):
                 return "ScienceDirect"
-            elif 'sage' in doi.lower() or '10.1177' in doi:
+            
+            # SAGE - patrones más amplios
+            elif any(pattern in doi_lower for pattern in [
+                'sage',
+                '10.1177',  # Prefijo DOI de SAGE
+                'doi.org/10.1177',
+                'sagepub'
+            ]):
                 return "SAGE"
-            elif 'acm' in doi.lower():
+            
+            # ACM
+            elif any(pattern in doi_lower for pattern in [
+                'acm.org',
+                '10.1145'  # Prefijo DOI de ACM
+            ]):
                 return "ACM"
         
+        # Patrones de journal mejorados
         if journal:
             journal_lower = journal.lower()
-            if 'sage' in journal_lower:
+            
+            # SAGE journals
+            sage_journals = [
+                'sage', 'sagepub', 'management teaching review',
+                'journal of educational computing research',
+                'strategic organization', 'science, technology, & human values'
+            ]
+            if any(pattern in journal_lower for pattern in sage_journals):
                 return "SAGE"
-            elif 'elsevier' in journal_lower or 'science' in journal_lower:
+            
+            # ScienceDirect journals
+            sciencedirect_journals = [
+                'elsevier', 'information & management', 'journal of innovation & knowledge',
+                'telematics and informatics reports', 'european journal of medicinal chemistry',
+                'computers and education: artificial intelligence'
+            ]
+            if any(pattern in journal_lower for pattern in sciencedirect_journals):
                 return "ScienceDirect"
-            elif 'acm' in journal_lower:
+            
+            # ACM journals
+            if 'acm' in journal_lower:
                 return "ACM"
         
         return "Unknown"

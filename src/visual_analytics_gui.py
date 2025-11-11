@@ -79,7 +79,7 @@ class VisualAnalyticsGUI:
         self.create_config_tab()
         self.create_execution_tab()
         self.create_visualizations_tab()
-        self.create_export_tab()
+        # self.create_export_tab()
         self.create_results_tab()
         self.create_help_tab()
         
@@ -212,9 +212,6 @@ class VisualAnalyticsGUI:
                                      command=self.run_complete_analysis)
         self.analyze_btn.pack(side=tk.LEFT, padx=5)
         
-        self.quick_btn = ttk.Button(btn_frame, text="⚡ Análisis Rápido", 
-                                   command=self.run_quick_analysis)
-        self.quick_btn.pack(side=tk.LEFT, padx=5)
         
         self.stop_btn = ttk.Button(btn_frame, text="⏹️ Detener", 
                                   command=self.stop_analysis, state='disabled')
@@ -269,9 +266,9 @@ class VisualAnalyticsGUI:
                                       command=self.open_geographic_map, state='disabled')
         self.open_geo_btn.pack(side=tk.LEFT, padx=5)
         
-        self.save_geo_btn = ttk.Button(geo_btn_frame, text="💾 Guardar Como", 
-                                      command=self.save_geographic_map, state='disabled')
-        self.save_geo_btn.pack(side=tk.LEFT, padx=5)
+        # self.save_geo_btn = ttk.Button(geo_btn_frame, text="💾 Guardar Como", 
+        #                              command=self.save_geographic_map, state='disabled')
+        # self.save_geo_btn.pack(side=tk.LEFT, padx=5)
         
         # Pestaña: Nube de Palabras
         word_frame = ttk.Frame(viz_notebook)
@@ -292,9 +289,9 @@ class VisualAnalyticsGUI:
                                        command=self.open_wordcloud, state='disabled')
         self.open_word_btn.pack(side=tk.LEFT, padx=5)
         
-        self.save_word_btn = ttk.Button(word_btn_frame, text="💾 Guardar Como", 
-                                       command=self.save_wordcloud, state='disabled')
-        self.save_word_btn.pack(side=tk.LEFT, padx=5)
+        # self.save_word_btn = ttk.Button(word_btn_frame, text="💾 Guardar Como", 
+        #                               command=self.save_wordcloud, state='disabled')
+        #self.save_word_btn.pack(side=tk.LEFT, padx=5)
         
         # Pestaña: Línea Temporal
         temp_frame = ttk.Frame(viz_notebook)
@@ -315,9 +312,9 @@ class VisualAnalyticsGUI:
                                        command=self.open_temporal_chart, state='disabled')
         self.open_temp_btn.pack(side=tk.LEFT, padx=5)
         
-        self.save_temp_btn = ttk.Button(temp_btn_frame, text="💾 Guardar Como", 
-                                       command=self.save_temporal_chart, state='disabled')
-        self.save_temp_btn.pack(side=tk.LEFT, padx=5)
+        # self.save_temp_btn = ttk.Button(temp_btn_frame, text="💾 Guardar Como", 
+        #                               command=self.save_temporal_chart, state='disabled')
+        # self.save_temp_btn.pack(side=tk.LEFT, padx=5)
     
     def create_export_tab(self):
         """Crea pestaña de exportación."""
@@ -725,12 +722,12 @@ contacte al equipo de desarrollo.
         """Actualiza estado de UI durante análisis."""
         if analyzing:
             self.analyze_btn.config(state='disabled')
-            self.quick_btn.config(state='disabled')
+            # self.quick_btn.config(state='disabled')
             self.stop_btn.config(state='normal')
             self.progress.start()
         else:
             self.analyze_btn.config(state='normal')
-            self.quick_btn.config(state='normal')
+            # self.quick_btn.config(state='normal')
             self.stop_btn.config(state='disabled')
             self.progress.stop()
     
@@ -748,17 +745,17 @@ contacte al equipo de desarrollo.
             if has_geo:
                 self.geo_status.config(text="✅ Mapa generado", fg='green')
                 self.open_geo_btn.config(state='normal')
-                self.save_geo_btn.config(state='normal')
+                # self.save_geo_btn.config(state='normal')
             
             if has_word:
                 self.word_status.config(text="✅ Nube generada", fg='green')
                 self.open_word_btn.config(state='normal')
-                self.save_word_btn.config(state='normal')
+                # self.save_word_btn.config(state='normal')
             
             if has_temp:
                 self.temp_status.config(text="✅ Gráfico generado", fg='green')
                 self.open_temp_btn.config(state='normal')
-                self.save_temp_btn.config(state='normal')
+                # self.save_temp_btn.config(state='normal')
     
     def _update_results_display(self):
         """Actualiza la visualización de resultados."""

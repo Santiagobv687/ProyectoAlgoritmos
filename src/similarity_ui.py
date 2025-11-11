@@ -153,7 +153,8 @@ class SimilarityUI:
                 print(f"⚠️ Error en interfaz gráfica: {e}, usando modo texto...")
         
         # Modo texto (original)
-        # Cargar artículos automáticamente desde el archivo unificado
+        # Cargar artículos automáticamente desde el archivo unificado mejorado
+        import os
         bib_path = "output/unified_cleaned.bib"
         if not self.load_articles_from_bib(bib_path):
             return

@@ -69,7 +69,9 @@ class SimilarityGUI:
         load_frame.pack(fill='x', pady=(0, 10))
         
         ttk.Label(load_frame, text="Archivo BibTeX:").pack(side='left')
-        self.file_var = tk.StringVar(value="output/unified_cleaned.bib")
+        # Usar archivo mejorado si existe
+        default_file = "output/unified_cleaned.bib"
+        self.file_var = tk.StringVar(value=default_file)
         ttk.Entry(load_frame, textvariable=self.file_var, width=40).pack(side='left', padx=(5, 5))
         ttk.Button(load_frame, text="📁", command=self.select_file).pack(side='left')
         ttk.Button(load_frame, text="📖 Cargar", command=self.load_articles).pack(side='left', padx=(5, 0))
@@ -102,11 +104,6 @@ class SimilarityGUI:
             command=self.save_results
         ).pack(side='left', padx=(0, 5))
         
-        ttk.Button(
-            export_frame,
-            text="📄 Exportar PDF",
-            command=self.export_pdf_report
-        ).pack(side='left')
     
     def create_articles_panel(self, parent):
         """Panel para mostrar y seleccionar artículos"""

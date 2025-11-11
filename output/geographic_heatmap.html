@@ -17,7 +17,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_4c477cb4e03725605c9e2b2c3e4a2dad {
+                #map_7d8b1527ca6836eeb29e37e0f85b1ae3 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -60,21 +60,21 @@
                     background-color: white; border:2px solid grey; z-index:9999; 
                     font-size:12px; padding: 10px">
         <h4>Distribución Geográfica</h4>
-        <p><strong>Total artículos:</strong> 784</p>
-        <p><strong>Países identificados:</strong> 50</p>
-        <p><strong>Sin identificar:</strong> 734</p>
+        <p><strong>Total artículos:</strong> 765</p>
+        <p><strong>Países identificados:</strong> 49</p>
+        <p><strong>Sin identificar:</strong> 716</p>
         <p><i>Tamaño del círculo = número de artículos</i></p>
         </div>
         
     
-            <div class="folium-map" id="map_4c477cb4e03725605c9e2b2c3e4a2dad" ></div>
+            <div class="folium-map" id="map_7d8b1527ca6836eeb29e37e0f85b1ae3" ></div>
         
 </body>
 <script>
     
     
-            var map_4c477cb4e03725605c9e2b2c3e4a2dad = L.map(
-                "map_4c477cb4e03725605c9e2b2c3e4a2dad",
+            var map_7d8b1527ca6836eeb29e37e0f85b1ae3 = L.map(
+                "map_7d8b1527ca6836eeb29e37e0f85b1ae3",
                 {
                     center: [20.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -91,7 +91,7 @@
 
         
     
-            var tile_layer_4b18a63061f86be5b2194851e9f59d9d = L.tileLayer(
+            var tile_layer_188953cb22feac3b25436d7e0ada58eb = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -108,11 +108,11 @@
             );
         
     
-            tile_layer_4b18a63061f86be5b2194851e9f59d9d.addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+            tile_layer_188953cb22feac3b25436d7e0ada58eb.addTo(map_7d8b1527ca6836eeb29e37e0f85b1ae3);
         
     
-            var heat_map_2819350364a3e54479c0fafe745fba34 = L.heatLayer(
-                [[39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [1.3521, 103.8198]],
+            var heat_map_0c1e47efb54761ff90694e4dac3f8c3d = L.heatLayer(
+                [[39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [39.8283, -98.5795], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [55.3781, -3.436], [1.3521, 103.8198]],
                 {
   "minOpacity": 0.5,
   "maxZoom": 10,
@@ -122,73 +122,73 @@
             );
         
     
-            heat_map_2819350364a3e54479c0fafe745fba34.addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+            heat_map_0c1e47efb54761ff90694e4dac3f8c3d.addTo(map_7d8b1527ca6836eeb29e37e0f85b1ae3);
         
     
-            var circle_marker_b37e98d9b74a0027ed1855e9b8fb5189 = L.circleMarker(
+            var circle_marker_97b0fc10ba4701d77fe1e35d75f10476 = L.circleMarker(
                 [39.8283, -98.5795],
                 {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
-            ).addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+            ).addTo(map_7d8b1527ca6836eeb29e37e0f85b1ae3);
         
     
-        var popup_13e92b85d6430916b9f79ba7eb01435d = L.popup({
+        var popup_43a3889b7da17b786780ad854d2d29dd = L.popup({
   "maxWidth": 250,
 });
 
         
             
-                var html_79b06e5a044601109f91711291de77ed = $(`<div id="html_79b06e5a044601109f91711291de77ed" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>United States</h4>                 <p><strong>Artículos:</strong> 35</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>Humane Artificial Intelligence: Psychological, Soc...</li><li>Integrating structured questioning and AI-mediated...</li><li>Ethics in the Era of ChatGPT: A Bibliometric Analy...</li><li>... y 32 más</li></ul></div></div>`)[0];
-                popup_13e92b85d6430916b9f79ba7eb01435d.setContent(html_79b06e5a044601109f91711291de77ed);
+                var html_5dc7fc4defde668e242d5c0be78cd3bc = $(`<div id="html_5dc7fc4defde668e242d5c0be78cd3bc" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>United States</h4>                 <p><strong>Artículos:</strong> 34</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>How generative Artificial Intelligence can transfo...</li><li>Generative Artificial Intelligence in Clinical Med...</li><li>Applications of generative artificial intelligence...</li><li>... y 31 más</li></ul></div></div>`)[0];
+                popup_43a3889b7da17b786780ad854d2d29dd.setContent(html_5dc7fc4defde668e242d5c0be78cd3bc);
             
         
 
-        circle_marker_b37e98d9b74a0027ed1855e9b8fb5189.bindPopup(popup_13e92b85d6430916b9f79ba7eb01435d)
+        circle_marker_97b0fc10ba4701d77fe1e35d75f10476.bindPopup(popup_43a3889b7da17b786780ad854d2d29dd)
         ;
 
         
     
     
-            var circle_marker_41f839fae8ef14a1426655d6ca4e5871 = L.circleMarker(
+            var circle_marker_cc8ac84004de4e74e544096ec94ea2d0 = L.circleMarker(
                 [55.3781, -3.436],
                 {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 2}
-            ).addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+            ).addTo(map_7d8b1527ca6836eeb29e37e0f85b1ae3);
         
     
-        var popup_06adf3e2f20a517ad746996437373613 = L.popup({
+        var popup_ed31f2f36b63ac7410592b0b9e586559 = L.popup({
   "maxWidth": 250,
 });
 
         
             
-                var html_a6c6775f0e92a6a7278ba0b16de249b8 = $(`<div id="html_a6c6775f0e92a6a7278ba0b16de249b8" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>United Kingdom</h4>                 <p><strong>Artículos:</strong> 14</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>Role Play: Conversational Roles as a Framework for...</li><li>Black-box creativity and generative artifical inte...</li><li>The Future of Research in an Artificial Intelligen...</li><li>... y 11 más</li></ul></div></div>`)[0];
-                popup_06adf3e2f20a517ad746996437373613.setContent(html_a6c6775f0e92a6a7278ba0b16de249b8);
+                var html_71ca9597a82335d88d437e52839a8975 = $(`<div id="html_71ca9597a82335d88d437e52839a8975" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>United Kingdom</h4>                 <p><strong>Artículos:</strong> 14</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>Exploring generative artificial intelligence in te...</li><li>Graph-to-SFILES: Control structure prediction from...</li><li>In silico design of smaller size enzymatic protein...</li><li>... y 11 más</li></ul></div></div>`)[0];
+                popup_ed31f2f36b63ac7410592b0b9e586559.setContent(html_71ca9597a82335d88d437e52839a8975);
             
         
 
-        circle_marker_41f839fae8ef14a1426655d6ca4e5871.bindPopup(popup_06adf3e2f20a517ad746996437373613)
+        circle_marker_cc8ac84004de4e74e544096ec94ea2d0.bindPopup(popup_ed31f2f36b63ac7410592b0b9e586559)
         ;
 
         
     
     
-            var circle_marker_e1567bb5b875e5cd50f799f8c74ef44a = L.circleMarker(
+            var circle_marker_2644e8274b0bfc045c0e872f6daf1d74 = L.circleMarker(
                 [1.3521, 103.8198],
                 {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 2}
-            ).addTo(map_4c477cb4e03725605c9e2b2c3e4a2dad);
+            ).addTo(map_7d8b1527ca6836eeb29e37e0f85b1ae3);
         
     
-        var popup_de16a33ef94238d7e177f1b5fdf473ee = L.popup({
+        var popup_66400cbe9cb7646552acef43cb1dccdf = L.popup({
   "maxWidth": 250,
 });
 
         
             
-                var html_17cf4cba843b86d4889b9cb781aceceb = $(`<div id="html_17cf4cba843b86d4889b9cb781aceceb" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>Singapore</h4>                 <p><strong>Artículos:</strong> 1</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>Cutting through the noise: Assessing tools that em...</li></ul></div></div>`)[0];
-                popup_de16a33ef94238d7e177f1b5fdf473ee.setContent(html_17cf4cba843b86d4889b9cb781aceceb);
+                var html_8a48ae300adb720d4f710f16c8b97519 = $(`<div id="html_8a48ae300adb720d4f710f16c8b97519" style="width: 100.0%; height: 100.0%;">             <div style="width: 200px;">                 <h4>Singapore</h4>                 <p><strong>Artículos:</strong> 1</p>                 <p><strong>Ejemplos:</strong></p>                 <ul>             <li>Cutting through the noise: Assessing tools that em...</li></ul></div></div>`)[0];
+                popup_66400cbe9cb7646552acef43cb1dccdf.setContent(html_8a48ae300adb720d4f710f16c8b97519);
             
         
 
-        circle_marker_e1567bb5b875e5cd50f799f8c74ef44a.bindPopup(popup_de16a33ef94238d7e177f1b5fdf473ee)
+        circle_marker_2644e8274b0bfc045c0e872f6daf1d74.bindPopup(popup_66400cbe9cb7646552acef43cb1dccdf)
         ;
 
         

@@ -134,7 +134,7 @@ class HierarchicalClusteringGUI:
         self.create_execution_tab()
         self.create_dendrograms_tab()
         self.create_comparison_tab()
-        self.create_export_tab()
+        # self.create_export_tab()
         self.create_help_tab()
         
     def create_config_tab(self):
@@ -186,19 +186,19 @@ class HierarchicalClusteringGUI:
         row += 1
         
         # Sección: Preprocesamiento de Texto
-        preprocess_label = ttk.Label(config_frame, text="🔧 Preprocesamiento de Texto", font=("Arial", 12, "bold"))
-        preprocess_label.grid(row=row, column=0, columnspan=2, sticky="w", pady=(0, 10))
-        row += 1
+        # preprocess_label = ttk.Label(config_frame, text="🔧 Preprocesamiento de Texto", font=("Arial", 12, "bold"))
+        #preprocess_label.grid(row=row, column=0, columnspan=2, sticky="w", pady=(0, 10))
+        # row += 1
         
         # Opciones de preprocesamiento
-        ttk.Checkbutton(config_frame, text="Aplicar stemming", variable=self.use_stemming_var).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
-        row += 1
-        ttk.Checkbutton(config_frame, text="Aplicar lemmatización", variable=self.use_lemmatization_var).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
-        row += 1
+        # ttk.Checkbutton(config_frame, text="Aplicar stemming", variable=self.use_stemming_var).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        # row += 1
+        # ttk.Checkbutton(config_frame, text="Aplicar lemmatización", variable=self.use_lemmatization_var).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        # row += 1
         
         # Separador
-        ttk.Separator(config_frame, orient="horizontal").grid(row=row, column=0, columnspan=2, sticky="ew", pady=20)
-        row += 1
+        # ttk.Separator(config_frame, orient="horizontal").grid(row=row, column=0, columnspan=2, sticky="ew", pady=20)
+        # row += 1
         
         # Sección: Configuración TF-IDF
         tfidf_label = ttk.Label(config_frame, text="📊 Configuración TF-IDF", font=("Arial", 12, "bold"))
@@ -285,9 +285,9 @@ class HierarchicalClusteringGUI:
                                        command=self.start_full_analysis, state="normal")
         self.execute_button.pack(side="left", padx=(0, 10))
         
-        self.quick_button = ttk.Button(buttons_frame, text="⚡ Análisis Rápido", 
-                                     command=self.start_quick_analysis, state="normal")
-        self.quick_button.pack(side="left", padx=(0, 10))
+        # .quick_button = ttk.Button(buttons_frame, text="⚡ Análisis Rápido", 
+        #                             command=self.start_quick_analysis, state="normal")
+        # self.quick_button.pack(side="left", padx=(0, 10))
         
         self.stop_button = ttk.Button(buttons_frame, text="⏹️ Detener", 
                                     command=self.stop_analysis, state="disabled")
@@ -344,8 +344,8 @@ class HierarchicalClusteringGUI:
         # Botones de control del dendrograma
         ttk.Button(controls_frame, text="🔄 Actualizar", 
                   command=self.update_dendrogram).pack(side="left", padx=(0, 10))
-        ttk.Button(controls_frame, text="💾 Guardar Dendrograma", 
-                  command=self.save_dendrogram).pack(side="left", padx=(0, 10))
+        # ttk.Button(controls_frame, text="💾 Guardar Dendrograma", 
+        #          command=self.save_dendrogram).pack(side="left", padx=(0, 10))
         
         # Frame para el dendrograma
         self.dendrogram_frame = ttk.Frame(dendro_frame)
@@ -381,10 +381,10 @@ class HierarchicalClusteringGUI:
         self.create_comparison_summary_tab()
         
         # Pestaña de métricas detalladas
-        self.create_detailed_metrics_tab()
+        # self.create_detailed_metrics_tab()
         
         # Pestaña de visualización comparativa
-        self.create_comparative_visualization_tab()
+        # self.create_comparative_visualization_tab()
         
     def create_comparison_summary_tab(self):
         """Crea la sub-pestaña de resumen comparativo."""
@@ -741,7 +741,7 @@ Los dendrogramas muestran la jerarquía de agrupamiento:
         # Configurar UI para análisis
         self.analysis_running_var.set(True)
         self.execute_button.config(state="disabled")
-        self.quick_button.config(state="disabled")
+        #self.quick_button.config(state="disabled")
         self.stop_button.config(state="normal")
         self.progress.start()
         
@@ -762,7 +762,7 @@ Los dendrogramas muestran la jerarquía de agrupamiento:
         # Configurar UI para análisis
         self.analysis_running_var.set(True)
         self.execute_button.config(state="disabled")
-        self.quick_button.config(state="disabled")
+        #self.quick_button.config(state="disabled")
         self.stop_button.config(state="normal")
         self.progress.start()
         
@@ -777,7 +777,7 @@ Los dendrogramas muestran la jerarquía de agrupamiento:
         
         # Restaurar UI
         self.execute_button.config(state="normal")
-        self.quick_button.config(state="normal")
+        # self.quick_button.config(state="normal")
         self.stop_button.config(state="disabled")
         self.progress.stop()
         self.update_status("⏹️ Análisis detenido por el usuario")
@@ -923,7 +923,7 @@ Los dendrogramas muestran la jerarquía de agrupamiento:
         """Restaura la UI después del análisis."""
         self.analysis_running_var.set(False)
         self.execute_button.config(state="normal")
-        self.quick_button.config(state="normal")
+        # self.quick_button.config(state="normal")
         self.stop_button.config(state="disabled")
         self.progress.stop()
         self.results_available_var.set(bool(self.analysis_results))

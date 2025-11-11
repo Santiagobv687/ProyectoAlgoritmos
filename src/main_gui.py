@@ -19,7 +19,7 @@ load_dotenv()
 class ProyectoAlgoritmosGUI:
     def __init__(self):
         self.root = tk.Tk()
-        self.root.title("🎓 Sistema de Análisis de Artículos Académicos")
+        self.root.title("Sistema de Análisis de Artículos Académicos")
         self.root.geometry("1200x800")
         self.root.configure(bg='#f0f0f0')
         
@@ -50,7 +50,7 @@ class ProyectoAlgoritmosGUI:
         
         title_label = tk.Label(
             title_frame,
-            text="🎓 Sistema de Análisis de Artículos Académicos",
+            text="Sistema de Análisis de Artículos Académicos",
             font=('Arial', 18, 'bold'),
             bg='#f0f0f0',
             fg='#2c3e50'
@@ -59,7 +59,7 @@ class ProyectoAlgoritmosGUI:
         
         subtitle_label = tk.Label(
             title_frame,
-            text="Automatización de Descarga y Análisis de Similitud Textual",
+            text="Proyecto Análisis de Algoritmos - Santiago Betancourt Villamil - Santiago Gutierrez - Juan José Mesa Osorio",
             font=('Arial', 12),
             bg='#f0f0f0',
             fg='#7f8c8d'
@@ -76,9 +76,9 @@ class ProyectoAlgoritmosGUI:
         self.create_unify_tab()
         self.create_analysis_tab()
         self.create_categorical_tab()
-        self.create_hierarchical_tab()  # Nueva pestaña para Requerimiento 4
-        self.create_visual_analytics_tab()  # Nueva pestaña para Requerimiento 5
-        self.create_results_tab()
+        self.create_hierarchical_tab()
+        self.create_visual_analytics_tab()
+        #self.create_results_tab()
     
     def create_config_tab(self):
         """Pestaña de configuración"""
@@ -127,17 +127,6 @@ class ProyectoAlgoritmosGUI:
         verify_frame = ttk.Frame(status_frame)
         verify_frame.pack(fill='x', pady=(10, 0))
         
-        ttk.Button(
-            verify_frame,
-            text="🔍 Verificar Dependencias",
-            command=self.verify_dependencies
-        ).pack(side='left', padx=(0, 5))
-        
-        ttk.Button(
-            verify_frame,
-            text="📁 Verificar Estructura",
-            command=self.verify_structure
-        ).pack(side='left', padx=5)
         
         ttk.Button(
             verify_frame,
@@ -277,7 +266,9 @@ class ProyectoAlgoritmosGUI:
         file_select_frame.pack(fill='x', pady=5)
         
         ttk.Label(file_select_frame, text="Archivo BibTeX:").pack(side='left')
-        self.bib_file_var = tk.StringVar(value="output/unified_cleaned.bib")
+        # Usar archivo mejorado si existe, sino el original
+        default_file = "output/unified_cleaned.bib"
+        self.bib_file_var = tk.StringVar(value=default_file)
         ttk.Entry(file_select_frame, textvariable=self.bib_file_var, width=50).pack(side='left', padx=(10, 5))
         ttk.Button(
             file_select_frame,
@@ -297,15 +288,10 @@ class ProyectoAlgoritmosGUI:
         
         ttk.Button(
             analysis_buttons_frame,
-            text="📊 Análisis Completo (GUI)",
+            text="📊 Análisis Completo",
             command=self.run_similarity_gui
         ).pack(side='left', padx=10)
         
-        ttk.Button(
-            analysis_buttons_frame,
-            text="🤖 Análisis Automático",
-            command=self.run_similarity_auto
-        ).pack(side='right')
         
         # Lista de artículos
         articles_frame = ttk.LabelFrame(self.analysis_frame, text="Artículos Cargados", padding=10)
@@ -401,23 +387,7 @@ Human-AI interaction, AI literacy, Co-creation"""
             width=35
         ).pack(side='left', padx=(0, 10))
         
-        ttk.Button(
-            buttons_frame,
-            text="⚡ Análisis Rápido",
-            command=self.run_quick_categorical,
-            width=20
-        ).pack(side='left', padx=10)
-        
-        # Información de estado
-        self.categorical_status = tk.Label(
-            control_frame,
-            text="💡 Usa 'Análisis Rápido' para obtener resultados inmediatos o 'Análisis Completo' para interfaz detallada",
-            font=('Arial', 9),
-            fg='#7f8c8d',
-            pady=10
-        )
-        self.categorical_status.pack()
-        
+                
         # Frame de resultados rápidos
         results_frame = ttk.LabelFrame(self.categorical_frame, text="Últimos Resultados", padding=10)
         results_frame.pack(fill='both', expand=True, padx=20, pady=(0, 10))
@@ -517,17 +487,10 @@ Incluye preprocesamiento, cálculo de similitud y evaluación comparativa de coh
             width=35
         ).pack(side='left', padx=(0, 10))
         
-        ttk.Button(
-            buttons_frame,
-            text="⚡ Análisis Rápido",
-            command=self.run_quick_hierarchical,
-            width=20
-        ).pack(side='left', padx=10)
-        
         # Información de estado
         self.hierarchical_status = tk.Label(
             control_frame,
-            text="💡 Usa 'Análisis Rápido' para dendrogramas básicos o 'Análisis Completo' para interfaz especializada",
+            text="💡 Usa 'Análisis Completo' para interfaz especializada",
             font=('Arial', 9),
             fg='#7f8c8d',
             pady=10
@@ -638,6 +601,16 @@ Implementación de análisis visual completo para la producción científica inc
         # Botones de control
         buttons_frame = ttk.Frame(control_frame)
         buttons_frame.pack(fill='x')
+
+        # Información de estado
+        self.visual_analytics_status = tk.Label(
+            control_frame,
+            text="💡 Usa 'Análisis Completo' para configuración avanzada",
+            font=('Arial', 9),
+            fg='#7f8c8d',
+            pady=10
+        )
+        self.visual_analytics_status.pack()
         
         ttk.Button(
             buttons_frame,
@@ -645,23 +618,6 @@ Implementación de análisis visual completo para la producción científica inc
             command=self.open_visual_analytics,
             width=35
         ).pack(side='left', padx=(0, 10))
-        
-        ttk.Button(
-            buttons_frame,
-            text="⚡ Análisis Rápido",
-            command=self.run_quick_visual_analytics,
-            width=20
-        ).pack(side='left', padx=10)
-        
-        # Información de estado
-        self.visual_analytics_status = tk.Label(
-            control_frame,
-            text="💡 Usa 'Análisis Rápido' para generar todas las visualizaciones o 'Análisis Completo' para configuración avanzada",
-            font=('Arial', 9),
-            fg='#7f8c8d',
-            pady=10
-        )
-        self.visual_analytics_status.pack()
         
         # Frame de resultados rápidos
         results_frame = ttk.LabelFrame(self.visual_analytics_frame, text="Resultados del Último Análisis Visual", padding=10)
@@ -791,28 +747,7 @@ Para iniciar el análisis, asegúrate de tener artículos cargados desde 'Análi
             self.log_message(f"❌ Error al guardar credenciales: {e}")
             messagebox.showerror("Error", f"Error al guardar credenciales: {e}")
     
-    def verify_dependencies(self):
-        """Verifica las dependencias del proyecto"""
-        self.log_message("🔍 Verificando dependencias...")
-        
-        dependencies = [
-            'selenium', 'beautifulsoup4', 'requests', 'pandas', 
-            'numpy', 'scikit-learn', 'matplotlib', 'python-dotenv'
-        ]
-        
-        missing = []
-        for dep in dependencies:
-            try:
-                __import__(dep)
-                self.log_message(f"✅ {dep}: OK")
-            except ImportError:
-                self.log_message(f"❌ {dep}: FALTA")
-                missing.append(dep)
-        
-        if missing:
-            self.log_message(f"⚠️ Dependencias faltantes: {', '.join(missing)}")
-        else:
-            self.log_message("✅ Todas las dependencias están instaladas")
+
     
     def verify_structure(self):
         """Verifica la estructura de carpetas"""
@@ -864,12 +799,8 @@ Para iniciar el análisis, asegúrate de tener artículos cargados desde 'Análi
                 
                 self.log_message("🔬 Iniciando descarga de ScienceDirect...", 'download')
                 
-                # Ejecutar descarga (comentada en el main actual)
-                # science_test_debug()
-                
-                self.log_message("⚠️ Descarga de ScienceDirect está comentada en el código", 'download')
-                self.log_message("✅ Simulating ScienceDirect download completed", 'download')
-                
+                science_test_debug()
+                                
             except Exception as e:
                 self.log_message(f"❌ Error en descarga ScienceDirect: {e}", 'download')
                 messagebox.showerror("Error", f"Error en descarga: {e}")
@@ -937,7 +868,8 @@ Para iniciar el análisis, asegúrate de tener artículos cargados desde 'Análi
                 
                 # ScienceDirect (comentada)
                 self.log_message("🔬 ScienceDirect (comentada en código)...", 'download')
-                
+                science_test_debug()
+
                 # SAGE
                 self.log_message("📚 Ejecutando SAGE Journals...", 'download')
                 scrape_sage()
@@ -1124,7 +1056,13 @@ Para iniciar el análisis, asegúrate de tener artículos cargados desde 'Análi
             duplicates_count = 0
             unified_count = 0
             
-            if os.path.exists('output/unified_cleaned.bib'):
+            # Priorizar archivo mejorado
+            if os.path.exists('output/unified_cleaned_improved.bib'):
+                with open('output/unified_cleaned_improved.bib', 'r', encoding='utf-8') as f:
+                    content = f.read()
+                    unified_count = content.count('@')
+                output_files.append('unified_cleaned_improved.bib ⭐ MEJORADO')
+            elif os.path.exists('output/unified_cleaned.bib'):
                 with open('output/unified_cleaned.bib', 'r', encoding='utf-8') as f:
                     content = f.read()
                     unified_count = content.count('@')
@@ -1349,7 +1287,6 @@ Para iniciar el análisis, asegúrate de tener artículos cargados desde 'Análi
             info_text = f"""
             <b>Fecha de generación:</b> {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}<br/>
             <b>Sistema:</b> Proyecto de Algoritmos - Análisis de Similitud Textual<br/>
-            <b>Versión:</b> 2.0 - Interfaz Gráfica Completa
             """
             story.append(Paragraph(info_text, info_style))
             story.append(Spacer(1, 20))

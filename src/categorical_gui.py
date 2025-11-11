@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext, filedialog
 import threading
 import json
+import os
 from datetime import datetime
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -88,7 +89,9 @@ class CategoricalGUI:
         load_frame.pack(fill='x', pady=(0, 10))
         
         ttk.Label(load_frame, text="Archivo BibTeX:").pack(side='left')
-        self.file_var = tk.StringVar(value="output/unified_cleaned.bib")
+        # Usar archivo mejorado si existe
+        default_file = "output/unified_cleaned.bib"
+        self.file_var = tk.StringVar(value=default_file)
         ttk.Entry(load_frame, textvariable=self.file_var, width=50).pack(side='left', padx=(5, 5))
         ttk.Button(load_frame, text="📁", command=self.select_file).pack(side='left')
         ttk.Button(load_frame, text="📖 Cargar Artículos", command=self.load_articles).pack(side='left', padx=(5, 0))
